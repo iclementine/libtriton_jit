@@ -160,7 +160,7 @@ def _compile_a_kernel(
                 "cls": "AttrsDescriptor",
             }
         )
-    elif triton_version.major == 3 and triton_version.minor == 3:
+    elif triton_version.major == 3 and triton_version.minor >= 3:
         attrs = {(k,): [["tt.divisibility", 16]] for k, v in hints.items() if v == 16}
     else:
         raise RuntimeError(
